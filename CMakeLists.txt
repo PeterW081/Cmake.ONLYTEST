@@ -1,6 +1,6 @@
 set(VAR_cmake_minimum_required "3.12")
 set(VAR_project_name "ONLYTEST")
-set(VAR_project_edit "340.115.476.2")
+set(VAR_project_edit "340.115.476.3")
 ##X
 option(OPT_ONLYTEST_CLEANUP "" OFF)
 option(OPT_ONLYTEST_DISABLE_FORCE "" OFF)

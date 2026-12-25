@@ -18,3 +18,8 @@
 #	define SPDLOG_ONLYTEST_MARK(MACRO_P1) ns_ONLYTEST::detail_macro_helper::FX_noop_for_cxx11
 #	define SPDLOG_ONLYTEST_TRACE(...)
 #endif
+
+#if(defined(__STRICT_ANSI__))
+#	undef SPDLOG_ONLYTEST_TRACE
+#	define SPDLOG_ONLYTEST_TRACE(...) ns_ONLYTEST::detail::FX_log_trace(__FILE__, __LINE__, STRING_ONLYTEST_THIS_FUNCTION(), (std::forward_as_tuple(__VA_ARGS__), ""))
+#endif

@@ -69,6 +69,9 @@ TEST(Assert02, test01_format)
 		}
 		{
 			auto regex = std::regex(std::format("{}<TRACE> .*{}.* {}", ns_test::regex, __FUNCTION__, mark));
+#if(defined(__STRICT_ANSI__))
+			regex = std::regex(std::format("{}<TRACE> .*{}.*", ns_test::regex, __FUNCTION__));
+#endif
 			SPDLOG_ONLYTEST_TRACE(mark);
 			EXPECT_TRUE(std::regex_match(ns_test::FX_get_line(strb), regex)), strb = {};
 		}
